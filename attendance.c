@@ -1,146 +1,89 @@
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#define MAX 100
 
 struct Attendance
 {
-    int rollNo;
-    char name[50];
+    int roll;
+    char name[30];
     int present;
 };
 
-int loadStudents(struct Attendance *a)
+int main()
 {
+    struct Attendance s[100];
     FILE *fp;
-    int n = 0;
+    int n = 0, i, count = 0;
+    char date[20];
 
     fp = fopen("roster.txt", "r");
 
     if (fp == NULL)
     {
-        printf("Roster file not found!\n");
+        printf("Roster file not found!");
         return 0;
     }
 
-    while (n < MAX &&
-           fscanf(fp, "%d %49s", &a[n].rollNo, a[n].name) == 2)
+    while (fscanf(fp, "%d %s",
+                  &s[n].roll, s[n].name) == 2)
     {
-        a[n].present = 0;
         n++;
     }
 
     fclose(fp);
-    return n;
-}
 
-void markAttendance(struct Attendance *a, int n)
-{
-    int i, choice;
-
-    printf("\n--- Mark Attendance ---\n");
+    printf("Total Students: %d\n", n);
 
     for (i = 0; i < n; i++)
     {
-        printf("\nRoll No: %d  Name: %s\n",
-               a[i].rollNo, a[i].name);
+        printf("%d %s (1-Present, 0-Absent): ",
+               s[i].roll, s[i].name);
 
-        printf("Enter 1 for Present, 0 for Absent: ");
-        scanf("%d", &choice);
+        scanf("%d", &s[i].present);
 
-        if (choice == 1)
-            a[i].present = 1;
-        else
-            a[i].present = 0;
-    }
-}
-
-float calculatePercentage(struct Attendance *a, int n)
-{
-    int i, count = 0;
-
-    for (i = 0; i < n; i++)
-    {
-        if (a[i].present == 1)
+        if (s[i].present == 1)
             count++;
     }
 
-    return (float)count / n * 100;
-}
-
-void saveReport(struct Attendance *a, int n)
-{
-    FILE *fp;
-    char date[20];
-    int i, count = 0;
-
-    printf("\nEnter date (DD-MM-YYYY): ");
+    printf("Enter date: ");
     scanf("%19s", date);
 
     fp = fopen("attendance_report.txt", "a");
 
     if (fp == NULL)
     {
-        printf("Unable to create report file!\n");
-        return;
-    }
-
-    fprintf(fp, "\nAttendance Report\n");
-    fprintf(fp, "Date: %s\n", date);
-    fprintf(fp, "--------------------------------\n");
-    fprintf(fp, "Roll No\tName\tStatus\n");
-
-    for (i = 0; i < n; i++)
-    {
-        fprintf(fp, "%d\t%s\t%s\n",
-                a[i].rollNo,
-                a[i].name,
-                a[i].present ? "Present" : "Absent");
-
-        if (a[i].present == 1)
-            count++;
-    }
-
-    fprintf(fp, "--------------------------------\n");
-    fprintf(fp, "Total Students: %d\n", n);
-    fprintf(fp, "Present: %d\n", count);
-    fprintf(fp, "Absent: %d\n", n - count);
-    fprintf(fp, "Attendance Percentage: %.2f%%\n",
-            calculatePercentage(a, n));
-
-    fprintf(fp, "\n");
-
-    fclose(fp);
-
-    printf("\nAttendance report saved successfully!\n");
-}
-
-int main()
-{
-    struct Attendance students[MAX];
-    int n;
-
-    n = loadStudents(students);
-
-    if (n == 0)
-    {
-        printf("No student records found.\n");
+        printf("File error!");
         return 0;
     }
 
-    printf("=================================\n");
-    printf(" STUDENT ATTENDANCE FILE LOGGER\n");
-    printf("=================================\n");
+    fprintf(fp, "\nAttendance Report: %s\n", date);
 
-    printf("\nTotal Students: %d\n", n);
+    printf("\nRoll No\tName\tStatus\tPercentage\n");
 
-    markAttendance(students, n);
+    for (i = 0; i < n; i++)
+    {
+        float percentage = s[i].present * 100.0;
 
-    printf("\nAttendance Percentage: %.2f%%\n",
-           calculatePercentage(students, n));
+        printf("%d\t%s\t%s\t%.2f%%\n",
+               s[i].roll,
+               s[i].name,
+               s[i].present ? "Present" : "Absent",
+               percentage);
 
-    saveReport(students, n);
+        fprintf(fp, "%d %s %s %.2f%%\n",
+                s[i].roll,
+                s[i].name,
+                s[i].present ? "Present" : "Absent",
+                percentage);
+    }
+
+    printf("\nOverall Attendance: %.2f%%\n",
+           (float)count / n * 100);
+
+    fprintf(fp, "Overall Attendance: %.2f%%\n",
+            (float)count / n * 100);
+
+    fclose(fp);
+
+    printf("\nReport saved successfully!");
 
     return 0;
 }

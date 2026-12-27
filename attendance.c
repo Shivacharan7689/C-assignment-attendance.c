@@ -6,7 +6,10 @@ struct Attendance
     char name[30];
     int present;
 };
-
+float calculatePercentage(struct Attendance *p)
+{
+    return p->present * 100.0;
+}
 int main()
 {
     struct Attendance s[100];
@@ -60,7 +63,7 @@ int main()
 
     for (i = 0; i < n; i++)
     {
-        float percentage = s[i].present * 100.0;
+        float percentage = calculatePercentage(&s[i]);
 
         printf("%d\t%s\t%s\t%.2f%%\n",
                s[i].roll,

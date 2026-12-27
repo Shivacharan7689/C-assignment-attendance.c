@@ -5,7 +5,7 @@ Loads students from roster.txt, marks them present or absent,
 calculates attendance percentages and saves a dated report.
 
 ## How to compile and run
-   gcc main.c attendance.c -o attendance
+   gcc attendance.c -o attendance
    ./attendance
 
 ## Sample input

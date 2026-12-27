@@ -15,20 +15,19 @@ calculates attendance percentages and saves a dated report.
     27-12-2026
 
 ## Sample output
-    Total Students: 3
+   Total Students: 3
 
---- Mark Attendance ---
+101 Rahul (1-Present, 0-Absent): 1
+102 Arjun (1-Present, 0-Absent): 0
+103 Karthik (1-Present, 0-Absent): 1
 
-Roll No: 101  Name: Rahul
-Enter 1 for Present or 0 for Absent: 1
+Enter date: 27-12-2026
 
-Roll No: 102  Name: Arjun
-Enter 1 for Present or 0 for Absent: 0
+Roll No  Name     Status   Percentage
+101      Rahul    Present  100.00%
+102      Arjun    Absent   0.00%
+103      Karthik  Present  100.00%
 
-Roll No: 103  Name: Karthik
-Enter 1 for Present or 0 for Absent: 1
+Overall Attendance: 66.67%
 
-Attendance Percentage: 66.67%
-
-Enter date : 27-12-2026
-Attendance report saved to attendance_report.txt
+Report saved successfully!
